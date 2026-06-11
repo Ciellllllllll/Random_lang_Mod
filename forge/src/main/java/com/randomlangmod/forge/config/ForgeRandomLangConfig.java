@@ -75,16 +75,22 @@ public final class ForgeRandomLangConfig {
         data.shuffleTranslatedText = !data.shuffleTranslatedText;
     }
 
+    public static void toggleConfigScreenLanguage() {
+        data.configScreenLanguage = "ja_jp".equals(data.configScreenLanguage) ? "en_us" : "ja_jp";
+    }
+
     public static final class ForgeRandomLangConfigData {
         public List<String> languageCodes = new ArrayList<>();
         public boolean randomizeItemImages = true;
         public boolean shuffleTranslatedText = false;
+        public String configScreenLanguage = "ja_jp";
 
         public static ForgeRandomLangConfigData defaults() {
             ForgeRandomLangConfigData defaults = new ForgeRandomLangConfigData();
             defaults.languageCodes = new ArrayList<>(Arrays.asList("en_us", "ja_jp", "de_de", "fr_fr", "es_es", "ko_kr", "zh_cn"));
             defaults.randomizeItemImages = true;
             defaults.shuffleTranslatedText = false;
+            defaults.configScreenLanguage = "ja_jp";
             return defaults;
         }
 
@@ -104,6 +110,9 @@ public final class ForgeRandomLangConfig {
                 }
             }
             languageCodes = normalizedCodes.isEmpty() ? defaults().languageCodes : normalizedCodes;
+            if (!"ja_jp".equals(configScreenLanguage) && !"en_us".equals(configScreenLanguage)) {
+                configScreenLanguage = defaults().configScreenLanguage;
+            }
             return this;
         }
     }

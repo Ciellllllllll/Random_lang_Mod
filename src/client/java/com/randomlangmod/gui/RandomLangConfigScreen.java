@@ -15,7 +15,7 @@ public final class RandomLangConfigScreen extends Screen {
     private TextFieldWidget languages;
 
     public RandomLangConfigScreen(Screen parent) {
-        super(Text.translatable("randomlangmod.config.title"));
+        super(ConfigScreenLabels.title());
         this.parent = parent;
     }
 
@@ -24,7 +24,7 @@ public final class RandomLangConfigScreen extends Screen {
         int center = this.width / 2;
         int top = this.height / 2 - 78;
 
-        this.languages = new TextFieldWidget(this.textRenderer, center - 150, top + 24, 300, 20, Text.translatable("randomlangmod.config.languages"));
+        this.languages = new TextFieldWidget(this.textRenderer, center - 150, top + 24, 300, 20, ConfigScreenLabels.languages());
         this.languages.setMaxLength(512);
         this.languages.setText(RandomLangConfig.languageCodesAsText());
         this.addDrawableChild(this.languages);
@@ -43,19 +43,25 @@ public final class RandomLangConfigScreen extends Screen {
             RandomLanguageManager.clearCache();
         }).dimensions(center + 5, top + 56, 145, 20).build());
 
-        this.addDrawableChild(ButtonWidget.builder(Text.translatable("randomlangmod.config.reset_cache"), button -> {
-            RandomLanguageManager.clearCache();
-            RandomItemImages.clearCache();
+        this.addDrawableChild(ButtonWidget.builder(ConfigScreenLabels.configLanguage(), button -> {
+            RandomLangConfig.toggleConfigScreenLanguage();
+            button.setMessage(ConfigScreenLabels.configLanguage());
+            RandomLangConfig.save();
         }).dimensions(center - 150, top + 88, 300, 20).build());
 
-        this.addDrawableChild(ButtonWidget.builder(Text.translatable("randomlangmod.config.save"), button -> saveAndClose()).dimensions(center - 100, top + 122, 200, 20).build());
+        this.addDrawableChild(ButtonWidget.builder(ConfigScreenLabels.resetCache(), button -> {
+            RandomLanguageManager.clearCache();
+            RandomItemImages.clearCache();
+        }).dimensions(center - 150, top + 120, 300, 20).build());
+
+        this.addDrawableChild(ButtonWidget.builder(ConfigScreenLabels.done(), button -> saveAndClose()).dimensions(center - 100, top + 154, 200, 20).build());
     }
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, this.width / 2, this.height / 2 - 104, 0xFFFFFF);
-        context.drawTextWithShadow(this.textRenderer, Text.translatable("randomlangmod.config.languages"), this.width / 2 - 150, this.height / 2 - 58, 0xA0A0A0);
+        context.drawCenteredTextWithShadow(this.textRenderer, ConfigScreenLabels.title(), this.width / 2, this.height / 2 - 104, 0xFFFFFF);
+        context.drawTextWithShadow(this.textRenderer, ConfigScreenLabels.languages(), this.width / 2 - 150, this.height / 2 - 58, 0xA0A0A0);
     }
 
     @Override
@@ -71,16 +77,10 @@ public final class RandomLangConfigScreen extends Screen {
     }
 
     private static Text randomizeImagesText() {
-        return Text.translatable(
-                "randomlangmod.config.randomize_images",
-                Text.translatable(RandomLangConfig.get().randomizeItemImages ? "randomlangmod.config.on" : "randomlangmod.config.off")
-        );
+        return ConfigScreenLabels.randomizeImages(RandomLangConfig.get().randomizeItemImages);
     }
 
     private static Text shuffleTextText() {
-        return Text.translatable(
-                "randomlangmod.config.shuffle_text",
-                Text.translatable(RandomLangConfig.get().shuffleTranslatedText ? "randomlangmod.config.on" : "randomlangmod.config.off")
-        );
+        return ConfigScreenLabels.shuffleText(RandomLangConfig.get().shuffleTranslatedText);
     }
 }

@@ -1,0 +1,12 @@
+{
+  "category.randomlangmod": "Random Lang Mod",
+  "key.randomlangmod.open_config": "Random Lang Mod の設定を開く",
+  "randomlangmod.config.title": "Random Lang Mod 設定",
+  "randomlangmod.config.languages": "言語リスト",
+  "randomlangmod.config.randomize_images": "アイテム画像ランダム: %s",
+  "randomlangmod.config.shuffle_text": "文字並べ替え: %s",
+  "randomlangmod.config.save": "完了",
+  "randomlangmod.config.reset_cache": "ランダム選択を再生成",
+  "randomlangmod.config.on": "ON",
+  "randomlangmod.config.off": "OFF"
+}

@@ -1,0 +1,12 @@
+{
+  "category.randomlangmod": "Random Lang Mod",
+  "key.randomlangmod.open_config": "Open Random Lang Mod Settings",
+  "randomlangmod.config.title": "Random Lang Mod Settings",
+  "randomlangmod.config.languages": "Language list",
+  "randomlangmod.config.randomize_images": "Randomize item images: %s",
+  "randomlangmod.config.shuffle_text": "Shuffle translated text: %s",
+  "randomlangmod.config.save": "Done",
+  "randomlangmod.config.reset_cache": "Reset random choices",
+  "randomlangmod.config.on": "ON",
+  "randomlangmod.config.off": "OFF"
+}

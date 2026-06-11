@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "randomlangmod",
+  "version": "${version}",
+  "name": "Random Lang Mod",
+  "description": "Randomizes displayed Minecraft translations and item images.",
+  "authors": [
+    "RandomLangMod contributors"
+  ],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.randomlangmod.RandomLangModClient"
+    ],
+    "modmenu": [
+      "com.randomlangmod.compat.RandomLangModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "randomlangmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
